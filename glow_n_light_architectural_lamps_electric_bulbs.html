@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Glow n Light — Architectural Lamps &amp; Electric Bulbs</title>
+
+  <!-- Google Fonts: Playfair Display & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            charcoal: '#0b0d12',
+            slateDark: '#121620',
+            slateCard: '#171c28',
+            brass: '#c99746',
+            amberGlow: '#f5b041',
+            warmGold: '#ffcf70',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --lamp-intensity: 1;
+    }
+
+    body {
+      background-color: #0b0d12;
+      color: #e6e8ef;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Page View Transitions */
+    .page-section {
+      display: none;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+    .page-section.active-page {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Navbar Logo Bulb Pulse */
+    @keyframes logoPulse {
+      0%, 100% { filter: drop-shadow(0 0 4px rgba(245, 176, 65, 0.65)); }
+      50% { filter: drop-shadow(0 0 10px rgba(255, 207, 112, 0.95)); }
+    }
+    .logo-bulb-glow {
+      animation: logoPulse 3.2s ease-in-out infinite;
+    }
+
+    /* Pendant Lamp Gentle Sway */
+    @keyframes lampSway {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(1.4deg); }
+      75% { transform: rotate(-1.4deg); }
+    }
+    .lamp-assembly {
+      transform-origin: top center;
+      transition: transform 0.6s ease;
+    }
+    .lamp-on .lamp-assembly {
+      animation: lampSway 7s ease-in-out infinite;
+    }
+
+    /* Realistic Radial Light Cone & Room Illumination */
+    .light-cone {
+      opacity: 0;
+      transition: opacity 0.7s ease, transform 0.7s ease;
+      background: radial-gradient(
+        ellipse 55% 70% at 50% 0%,
+        rgba(255, 207, 112, calc(0.36 * var(--lamp-intensity))) 0%,
+        rgba(245, 176, 65, calc(0.18 * var(--lamp-intensity))) 38%,
+        rgba(245, 176, 65, calc(0.04 * var(--lamp-intensity))) 68%,
+        transparent 100%
+      );
+      clip-path: polygon(44% 0%, 56% 0%, 100% 100%, 0% 100%);
+      pointer-events: none;
+    }
+    .lamp-on .light-cone {
+      opacity: 1;
+    }
+
+    .bulb-halo {
+      opacity: 0;
+      transition: opacity 0.6s ease;
+      background: radial-gradient(
+        circle,
+        rgba(255, 224, 150, calc(0.65 * var(--lamp-intensity))) 0%,
+        rgba(245, 176, 65, calc(0.28 * var(--lamp-intensity))) 40%,
+        transparent 72%
+      );
+      pointer-events: none;
+    }
+    .lamp-on .bulb-halo {
+      opacity: 1;
+    }
+
+    .room-ambient {
+      opacity: 0;
+      transition: opacity 0.8s ease;
+      background: radial-gradient(
+        circle at 50% 24%,
+        rgba(245, 176, 65, calc(0.14 * var(--lamp-intensity))) 0%,
+        rgba(19, 23, 34, 0) 68%
+      );
+      pointer-events: none;
+    }
+    .lamp-on .room-ambient {
+      opacity: 1;
+    }
+
+    /* Tungsten Filament Glow */
+    .filament-path {
+      stroke: #4b5263;
+      transition: stroke 0.5s ease, filter 0.5s ease;
+    }
+    .lamp-on .filament-path {
+      stroke: #fff2c6;
+      filter: drop-shadow(0 0 calc(6px * var(--lamp-intensity)) #ffae34)
+              drop-shadow(0 0 calc(14px * var(--lamp-intensity)) #f59e0b);
+    }
+
+    .bulb-glass-fill {
+      fill: rgba(255, 255, 255, 0.04);
+      transition: fill 0.6s ease;
+    }
+    .lamp-on .bulb-glass-fill {
+      fill: rgba(255, 210, 115, calc(0.24 * var(--lamp-intensity)));
+    }
+
+    /* Floating Dust Motes / Sparkles */
+    @keyframes floatMote {
+      0% { transform: translateY(0) translateX(0) scale(0.8); opacity: 0; }
+      25% { opacity: 0.75; }
+      75% { opacity: 0.55; }
+      100% { transform: translateY(-70px) translateX(18px) scale(1.1); opacity: 0; }
+    }
+    .dust-mote {
+      position: absolute;
+      border-radius: 9999px;
+      background: radial-gradient(circle, #ffdf91 0%, rgba(245, 176, 65, 0) 70%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.6s ease;
+    }
+    .lamp-on .dust-mote {
+      animation: floatMote var(--dur, 7s) ease-in-out var(--delay, 0s) infinite;
+    }
+
+    /* Welcome Message Fade In */
+    .welcome-reveal {
+      opacity: 0.18;
+      transform: translateY(8px);
+      filter: blur(1px);
+      transition: opacity 0.8s ease, transform 0.8s ease, filter 0.8s ease, text-shadow 0.8s ease;
+    }
+    .lamp-on .welcome-reveal {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+      text-shadow: 0 0 calc(24px * var(--lamp-intensity)) rgba(255, 207, 112, 0.35);
+    }
+
+    /* Power Button Glow */
+    @keyframes ctaPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 176, 65, 0.45), 0 0 22px rgba(245, 176, 65, 0.25); }
+      50% { box-shadow: 0 0 0 8px rgba(245, 176, 65, 0), 0 0 32px rgba(255, 207, 112, 0.5); }
+    }
+    .btn-turn-on {
+      animation: ctaPulse 2.6s ease-in-out infinite;
+    }
+    .lamp-on .btn-turn-on {
+      animation: none;
+    }
+
+    /* Product Card Warm Hover Glow */
+    .product-card {
+      transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(245, 176, 65, 0.5);
+      box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.7), 0 0 28px rgba(245, 176, 65, 0.16);
+    }
+    .product-card:hover .product-glow-overlay {
+      opacity: 1;
+    }
+
+    /* Custom Range Slider (Dimmer) */
+    input[type="range"].dimmer-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #2b3245 0%, #f5b041 100%);
+      outline: none;
+    }
+    input[type="range"].dimmer-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ffcf70;
+      border: 2px solid #0b0d12;
+      box-shadow: 0 0 12px rgba(255, 207, 112, 0.85);
+      cursor: pointer;
+    }
+    input[type="range"].dimmer-slider::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ffcf70;
+      border: 2px solid #0b0d12;
+      box-shadow: 0 0 12px rgba(255, 207, 112, 0.85);
+      cursor: pointer;
+    }
+
+    /* Subtle Ambient Card Float */
+    @keyframes subtleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    .ambient-icon-float {
+      animation: subtleFloat 4.5s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-charcoal text-slate-100 antialiased selection:bg-amberGlow/30 selection:text-warmGold">
+
+  <!-- ==================== STICKY GLASSMORPHISM NAVBAR ==================== -->
+  <header class="sticky top-0 z-50 backdrop-blur-xl bg-charcoal/80 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo -->
+        <button onclick="navigateTo('home')" class="flex items-center gap-3 group focus:outline-none text-left">
+          <div class="w-10 h-10 rounded-xl bg-slateCard border border-amberGlow/30 flex items-center justify-center logo-bulb-glow">
+            <!-- Mini Animated Glowing Bulb SVG -->
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M9 18H15M10 21H14M12 3C8.68629 3 6 5.68629 6 9C6 11.2208 7.2066 13.1599 9 14.1973V15.5C9 16.0523 9.44772 16.5 10 16.5H14C14.5523 16.5 15 16.0523 15 15.5V14.1973C16.7934 13.1599 18 11.2208 18 9C18 5.68629 15.3137 3 12 3Z" stroke="#ffcf70" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M10.5 11.5C10.5 10.5 11.2 9.5 12 9.5C12.8 9.5 13.5 10.5 13.5 11.5" stroke="#f5b041" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <span class="font-serif text-xl sm:text-2xl font-semibold tracking-wide text-white group-hover:text-warmGold transition-colors">
+              Glow <span class="text-amberGlow">n</span> Light
+            </span>
+            <span class="block text-[10px] uppercase tracking-[0.22em] text-slate-400">Architectural Lighting</span>
+          </div>
+        </button>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-2">
+          <button onclick="navigateTo('home')" data-nav="home" class="nav-link px-4 py-2 rounded-xl text-sm font-medium transition-all text-warmGold bg-amberGlow/10 border border-amberGlow/30">
+            Home
+          </button>
+          <button onclick="navigateTo('about')" data-nav="about" class="nav-link px-4 py-2 rounded-xl text-sm font-medium transition-all text-slate-300 hover:text-white hover:bg-white/5 border border-transparent">
+            About Us
+          </button>
+          <button onclick="navigateTo('contact')" data-nav="contact" class="nav-link px-4 py-2 rounded-xl text-sm font-medium transition-all text-slate-300 hover:text-white hover:bg-white/5 border border-transparent">
+            Contact Us
+          </button>
+        </nav>
+
+        <!-- Desktop CTA + Mobile Menu Button -->
+        <div class="flex items-center gap-3">
+          <button onclick="navigateTo('contact')" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-amberGlow to-warmGold text-charcoal font-semibold text-sm hover:brightness-110 transition-all shadow-lg shadow-amberGlow/20">
+            <span>Book Showroom</span>
+          </button>
+          <button id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl bg-slateCard border border-white/10 text-slate-200 hover:text-warmGold transition-colors">
+            <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-white/10 bg-slateDark/95 backdrop-blur-xl">
+      <div class="px-4 py-4 space-y-2">
+        <button onclick="navigateTo('home'); toggleMobileMenu(false);" data-nav-mobile="home" class="mobile-nav-link w-full text-left px-4 py-3 rounded-xl text-sm font-medium bg-amberGlow/15 text-warmGold border border-amberGlow/30">
+          Home
+        </button>
+        <button onclick="navigateTo('about'); toggleMobileMenu(false);" data-nav-mobile="about" class="mobile-nav-link w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/5">
+          About Us
+        </button>
+        <button onclick="navigateTo('contact'); toggleMobileMenu(false);" data-nav-mobile="contact" class="mobile-nav-link w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/5">
+          Contact Us
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT AREA ==================== -->
+  <main class="flex-1">
+
+    <!-- =========================================================== -->
+    <!-- PAGE 1: HOME PAGE                                           -->
+    <!-- =========================================================== -->
+    <section id="page-home" class="page-section active-page">
+
+      <!-- 1. INTERACTIVE WELCOME LAMP HERO -->
+      <div id="heroRoom" class="relative min-h-[86vh] flex flex-col items-center justify-between overflow-hidden border-b border-white/5 bg-gradient-to-b from-[#07090d] via-[#0b0d12] to-[#10141f] pb-16 px-4">
+
+        <!-- Ambient Room Glow Overlay -->
+        <div class="room-ambient absolute inset-0"></div>
+
+        <!-- Realistic Downward Light Cone -->
+        <div class="light-cone absolute top-[175px] left-1/2 -translate-x-1/2 w-[140vw] max-w-[1150px] h-[75vh]"></div>
+
+        <!-- Floating Subtle Dust Motes (Visible when lamp is ON) -->
+        <div id="dustContainer" class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true"></div>
+
+        <!-- Hanging Vintage-Modern Pendant Lamp (SVG + CSS) -->
+        <div class="relative z-20 flex flex-col items-center">
+          <div class="lamp-assembly relative flex flex-col items-center">
+            <!-- Bulb Radial Halo -->
+            <div class="bulb-halo absolute top-[148px] left-1/2 -translate-x-1/2 w-72 h-72 rounded-full"></div>
+
+            <!-- SVG Pendant Lamp -->
+            <svg width="220" height="275" viewBox="0 0 220 275" fill="none" xmlns="http://www.w3.org/2000/svg" class="relative z-10 select-none">
+              <defs>
+                <!-- Brushed Brass Gradient -->
+                <linearGradient id="brassGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#7c5b24" />
+                  <stop offset="35%" stop-color="#e3b664" />
+                  <stop offset="60%" stop-color="#b58335" />
+                  <stop offset="100%" stop-color="#694b1c" />
+                </linearGradient>
+                <!-- Dark Canopy Shade Gradient -->
+                <linearGradient id="shadeGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#222838" />
+                  <stop offset="100%" stop-color="#0f131c" />
+                </linearGradient>
+                <!-- Glass Highlight -->
+                <linearGradient id="glassShine" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.35" />
+                  <stop offset="45%" stop-color="#ffffff" stop-opacity="0.02" />
+                  <stop offset="100%" stop-color="#ffcf70" stop-opacity="0.15" />
+                </linearGradient>
+              </defs>
+
+              <!-- Ceiling Canopy -->
+              <rect x="82" y="0" width="56" height="10" rx="3" fill="url(#brassGrad)" />
+              <rect x="104" y="10" width="12" height="10" rx="2" fill="#2c3344" />
+
+              <!-- Braided Cord -->
+              <line x1="110" y1="20" x2="110" y2="92" stroke="#2c3242" stroke-width="4" />
+              <line x1="110" y1="20" x2="110" y2="92" stroke="#485168" stroke-width="1" stroke-dasharray="3 3" />
+
+              <!-- Brushed Brass Socket Holder -->
+              <path d="M97 92 H123 L127 118 H93 Z" fill="url(#brassGrad)" />
+              <rect x="91" y="116" width="38" height="7" rx="3" fill="url(#brassGrad)" />
+
+              <!-- Minimalist Architectural Outer Collar / Shade -->
+              <path d="M88 123 C65 130 48 148 45 162 H175 C172 148 155 130 132 123 Z" fill="url(#shadeGrad)" stroke="#c99746" stroke-width="1.4" />
+              <ellipse cx="110" cy="162" rx="65" ry="7" fill="#181e2c" stroke="#c99746" stroke-opacity="0.5" />
+
+              <!-- Edison Glass Bulb -->
+              <path class="bulb-glass-fill" d="M88 152 C88 164 74 176 74 202 C74 227 90 245 110 245 C130 245 146 227 146 202 C146 176 132 164 132 152 Z" stroke="rgba(255,255,255,0.28)" stroke-width="1.5" />
+
+              <!-- Glass Specular Reflection -->
+              <path d="M85 186 C82 198 84 214 92 226" stroke="url(#glassShine)" stroke-width="3" stroke-linecap="round" />
+
+              <!-- Internal Glass Stem & Support Wires -->
+              <path d="M105 152 L106 184 M115 152 L114 184" stroke="#6b7280" stroke-width="1.2" />
+
+              <!-- Tungsten Coil Filament -->
+              <path class="filament-path" d="M106 184 L100 198 L104 202 L99 212 L105 216 L110 206 L115 216 L121 212 L116 202 L120 198 L114 184" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+              <circle class="filament-path" cx="110" cy="204" r="2.2" fill="none" stroke-width="1.5" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Hero Welcome Copy & Interactive Controls -->
+        <div class="relative z-20 max-w-3xl mx-auto text-center mt-2 space-y-6">
+          <!-- Status Pill -->
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slateCard/80 border border-white/10 text-xs tracking-widest uppercase text-slate-300">
+            <span id="lampStatusDot" class="w-2 h-2 rounded-full bg-slate-500 transition-colors duration-500"></span>
+            <span id="lampStatusText">Showroom Lamp: Off</span>
+          </div>
+
+          <!-- Welcome Message (Fades & glows in when lamp is turned on) -->
+          <div class="welcome-reveal space-y-4">
+            <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-white leading-tight">
+              Welcome to <span class="text-transparent bg-clip-text bg-gradient-to-r from-amberGlow via-warmGold to-amberGlow">Glow n Light</span>
+            </h1>
+            <p class="text-base sm:text-xl text-slate-300 max-w-2xl mx-auto font-light">
+              Illuminating Every Corner of Your Space.
+            </p>
+          </div>
+
+          <!-- Interactive Power Button & Dimmer Panel -->
+          <div class="pt-4 flex flex-col items-center gap-5">
+            <button id="lampToggleBtn" onclick="toggleLamp()" class="btn-turn-on inline-flex items-center gap-3 px-8 py-4 rounded-2xl bg-gradient-to-r from-amberGlow to-warmGold text-charcoal font-semibold text-base sm:text-lg shadow-xl hover:brightness-110 active:scale-95 transition-all">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 3v9m5.657-5.657a8 8 0 11-11.314 0" />
+              </svg>
+              <span id="lampToggleLabel">Turn On the Light</span>
+            </button>
+
+            <!-- Brightness Dimmer Slider (Revealed when lamp is ON) -->
+            <div id="dimmerPanel" class="opacity-0 pointer-events-none translate-y-2 transition-all duration-500 w-full max-w-xs bg-slateCard/80 backdrop-blur-md border border-amberGlow/25 rounded-2xl px-5 py-3.5">
+              <div class="flex items-center justify-between text-xs text-slate-300 mb-2">
+                <span class="uppercase tracking-wider font-medium text-warmGold">Warmth Dimmer</span>
+                <span id="dimmerValue" class="font-mono text-warmGold font-semibold">100%</span>
+              </div>
+              <input id="dimmerSlider" type="range" min="20" max="100" value="100" oninput="updateDimmer(this.value)" class="dimmer-slider w-full" aria-label="Lamp brightness dimmer" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. FEATURED COLLECTION (LAMPS & ELECTRIC BULBS) -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div>
+            <p class="text-xs uppercase tracking-[0.25em] text-amberGlow font-semibold mb-2">Curated Showroom</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-white">Featured Collection</h2>
+            <p class="text-slate-400 mt-2 max-w-xl">Handcrafted architectural lamps and high-CRI filament bulbs engineered for warm, inviting spaces.</p>
+          </div>
+
+          <!-- Category Filter Tabs -->
+          <div class="inline-flex p-1.5 rounded-2xl bg-slateCard border border-white/10 self-start">
+            <button onclick="filterProducts('all')" data-filter="all" class="filter-tab px-5 py-2 rounded-xl text-sm font-medium transition-all bg-amberGlow text-charcoal shadow">
+              All
+            </button>
+            <button onclick="filterProducts('lamps')" data-filter="lamps" class="filter-tab px-5 py-2 rounded-xl text-sm font-medium transition-all text-slate-300 hover:text-white">
+              Lamps
+            </button>
+            <button onclick="filterProducts('bulbs')" data-filter="bulbs" class="filter-tab px-5 py-2 rounded-xl text-sm font-medium transition-all text-slate-300 hover:text-white">
+              Electric Bulbs
+            </button>
+          </div>
+        </div>
+
+        <!-- Responsive Product Grid -->
+        <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+          <!-- Populated dynamically via JS for clean filtering -->
+        </div>
+      </div>
+
+      <!-- 3. ANIMATED AMBIENT LAMP FEATURE HIGHLIGHTS -->
+      <div class="border-t border-white/5 bg-slateDark/60 py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-2xl mx-auto mb-14">
+            <p class="text-xs uppercase tracking-[0.25em] text-amberGlow font-semibold mb-2">Why Glow n Light</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-white">Engineered for Warmth &amp; Longevity</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+            <!-- Feature 1 -->
+            <div class="rounded-2xl bg-slateCard border border-white/10 p-8 hover:border-amberGlow/40 transition-all group">
+              <div class="w-14 h-14 rounded-2xl bg-amberGlow/10 border border-amberGlow/30 flex items-center justify-center text-warmGold mb-6 ambient-icon-float">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+              </div>
+              <h3 class="font-serif text-xl font-semibold text-white mb-2">Energy Efficient LED</h3>
+              <p class="text-slate-400 text-sm leading-relaxed">
+                Up to 88% less energy consumption compared to traditional incandescent bulbs, delivering crisp 95+ CRI color rendering.
+              </p>
+            </div>
+
+            <!-- Feature 2 -->
+            <div class="rounded-2xl bg-slateCard border border-white/10 p-8 hover:border-amberGlow/40 transition-all group">
+              <div class="w-14 h-14 rounded-2xl bg-amberGlow/10 border border-amberGlow/30 flex items-center justify-center text-warmGold mb-6 ambient-icon-float" style="animation-delay: 0.6s;">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                </svg>
+              </div>
+              <h3 class="font-serif text-xl font-semibold text-white mb-2">Warm Tungsten Aesthetics</h3>
+              <p class="text-slate-400 text-sm leading-relaxed">
+                Hand-blown amber glass paired with sculptural LED filaments recreates the cozy golden glow of heritage Edison bulbs.
+              </p>
+            </div>
+
+            <!-- Feature 3 -->
+            <div class="rounded-2xl bg-slateCard border border-white/10 p-8 hover:border-amberGlow/40 transition-all group">
+              <div class="w-14 h-14 rounded-2xl bg-amberGlow/10 border border-amberGlow/30 flex items-center justify-center text-warmGold mb-6 ambient-icon-float" style="animation-delay: 1.2s;">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                </svg>
+              </div>
+              <h3 class="font-serif text-xl font-semibold text-white mb-2">3-Year Warranty</h3>
+              <p class="text-slate-400 text-sm leading-relaxed">
+                Every luminaire and electric bulb is rigorously tested and backed by our hassle-free 3-year replacement guarantee.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================== -->
+    <!-- PAGE 2: ABOUT US PAGE                                       -->
+    <!-- =========================================================== -->
+    <section id="page-about" class="page-section">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 space-y-20">
+
+        <!-- Brand Story Header -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div class="space-y-6">
+            <span class="inline-block px-4 py-1.5 rounded-full bg-amberGlow/10 border border-amberGlow/30 text-warmGold text-xs uppercase tracking-[0.22em] font-semibold">
+              Our Heritage
+            </span>
+            <h1 class="font-serif text-4xl sm:text-5xl font-semibold text-white leading-tight">
+              Crafting Light That <span class="text-amberGlow">Transforms</span> Architecture
+            </h1>
+            <p class="text-slate-300 leading-relaxed text-base sm:text-lg">
+              Founded by lighting artisans and electrical engineers, <strong class="text-white">Glow n Light</strong> began with a simple belief: light is not merely functional—it is the soul of every room.
+            </p>
+            <p class="text-slate-400 leading-relaxed">
+              From brushed brass table lamps to precision-crafted Edison LED bulbs, every piece in our showroom balances timeless mid-century silhouettes with modern energy efficiency. We partner with interior architects, boutique hotels, and homeowners who value warmth, shadow, and atmospheric clarity.
+            </p>
+            <div class="pt-2 flex flex-wrap gap-4">
+              <button onclick="navigateTo('home')" class="px-6 py-3 rounded-xl bg-amberGlow text-charcoal font-semibold text-sm hover:brightness-110 transition-all">
+                Explore Collection
+              </button>
+              <button onclick="navigateTo('contact')" class="px-6 py-3 rounded-xl bg-slateCard border border-white/15 text-white font-medium text-sm hover:border-amberGlow/50 transition-all">
+                Visit Our Showroom
+              </button>
+            </div>
+          </div>
+
+          <!-- Visual Craftsmanship Showcase -->
+          <div class="relative">
+            <div class="absolute -inset-4 bg-amberGlow/10 blur-3xl rounded-full pointer-events-none"></div>
+            <div class="relative rounded-3xl overflow-hidden border border-white/10 bg-slateCard shadow-2xl">
+              <img
+                src="https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=1000&q=80"
+                alt="Glow n Light Architectural Pendant Lamps Showcase"
+                onerror="this.src='https://placehold.co/900x650/171c28/ffcf70?text=Glow+n+Light+Craftsmanship'"
+                class="w-full h-[380px] sm:h-[440px] object-cover"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/20 to-transparent"></div>
+              <div class="absolute bottom-6 left-6 right-6 p-5 rounded-2xl bg-charcoal/80 backdrop-blur-md border border-white/10">
+                <p class="font-serif text-lg text-warmGold">Hand-Finished Brushed Brass &amp; Borosilicate Glass</p>
+                <p class="text-xs text-slate-300 mt-1">Each fixture is inspected under 2200K–3000K calibration benches before leaving our workshop.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Animated Glowing Counter Stats -->
+        <div class="rounded-3xl bg-gradient-to-br from-slateCard to-slateDark border border-amberGlow/25 p-8 sm:p-12 shadow-xl relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-72 h-72 bg-amberGlow/10 blur-3xl rounded-full pointer-events-none"></div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center relative z-10">
+            <div class="space-y-2 p-4">
+              <div class="font-serif text-4xl sm:text-5xl font-bold text-warmGold drop-shadow-[0_0_15px_rgba(245,176,65,0.4)]">
+                <span class="stat-counter" data-target="15000">0</span>+
+              </div>
+              <p class="text-sm uppercase tracking-[0.2em] text-slate-300 font-medium">Homes Lit</p>
+              <p class="text-xs text-slate-400">Warm residential &amp; studio installations</p>
+            </div>
+
+            <div class="space-y-2 p-4 md:border-x border-white/10">
+              <div class="font-serif text-4xl sm:text-5xl font-bold text-warmGold drop-shadow-[0_0_15px_rgba(245,176,65,0.4)]">
+                <span class="stat-counter" data-target="50000">0</span>+
+              </div>
+              <p class="text-sm uppercase tracking-[0.2em] text-slate-300 font-medium">Hours Bulb Lifespan</p>
+              <p class="text-xs text-slate-400">Rated longevity across our LED filament line</p>
+            </div>
+
+            <div class="space-y-2 p-4">
+              <div class="font-serif text-4xl sm:text-5xl font-bold text-warmGold drop-shadow-[0_0_15px_rgba(245,176,65,0.4)]">
+                <span class="stat-counter" data-target="120">0</span>+
+              </div>
+              <p class="text-sm uppercase tracking-[0.2em] text-slate-300 font-medium">Lamp Designs</p>
+              <p class="text-xs text-slate-400">Pendants, sconces, floor &amp; desk luminaires</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Craftsmanship Philosophy Pillars -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+          <div class="rounded-2xl bg-slateCard border border-white/10 p-7 space-y-3">
+            <span class="text-xs font-mono text-amberGlow">01 / MATERIALITY</span>
+            <h3 class="font-serif text-xl text-white">Solid Metals &amp; Pure Glass</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">We never compromise with painted plastics. Our lamps use spun aluminum, solid brass, and hand-blown glass diffusers.</p>
+          </div>
+          <div class="rounded-2xl bg-slateCard border border-white/10 p-7 space-y-3">
+            <span class="text-xs font-mono text-amberGlow">02 / OPTICS</span>
+            <h3 class="font-serif text-xl text-white">Flicker-Free Comfort</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">Every Glow n Light electric bulb incorporates constant-current drivers to eliminate eye strain and deliver smooth dimming.</p>
+          </div>
+          <div class="rounded-2xl bg-slateCard border border-white/10 p-7 space-y-3">
+            <span class="text-xs font-mono text-amberGlow">03 / SUSTAINABILITY</span>
+            <h3 class="font-serif text-xl text-white">Built to Be Repaired</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">Modular sockets and standard E27/E26 fittings ensure your luminaire remains a cherished heirloom for decades.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================== -->
+    <!-- PAGE 3: CONTACT US PAGE                                     -->
+    <!-- =========================================================== -->
+    <section id="page-contact" class="page-section">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <span class="inline-block px-4 py-1.5 rounded-full bg-amberGlow/10 border border-amberGlow/30 text-warmGold text-xs uppercase tracking-[0.22em] font-semibold mb-4">
+            Get in Touch
+          </span>
+          <h1 class="font-serif text-4xl sm:text-5xl font-semibold text-white">Visit or Message Our Showroom</h1>
+          <p class="text-slate-400 mt-3">Have a question about bulk architectural orders, custom bulb specifications, or a private showroom consultation? We’re here to help.</p>
+        </div>
+
+        <!-- Split Layout -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+
+          <!-- Left Column: Showroom Info -->
+          <div class="lg:col-span-5 space-y-6">
+            <div class="rounded-3xl bg-slateCard border border-white/10 p-8 space-y-7">
+              <div class="flex items-start gap-4">
+                <div class="w-11 h-11 rounded-xl bg-amberGlow/10 border border-amberGlow/30 flex items-center justify-center text-warmGold shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-serif text-lg text-white">Flagship Showroom</h3>
+                  <p class="text-sm text-slate-400 mt-1">428 Lumina Design District, Suite 12<br />Architectural Quarter, NY 10013</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4">
+                <div class="w-11 h-11 rounded-xl bg-amberGlow/10 border border-amberGlow/30 flex items-center justify-center text-warmGold shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-serif text-lg text-white">Phone</h3>
+                  <p class="text-sm text-slate-400 mt-1">+1 (212) 555-0194</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4">
+                <div class="w-11 h-11 rounded-xl bg-amberGlow/10 border border-amberGlow/30 flex items-center justify-center text-warmGold shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-serif text-lg text-white">Email</h3>
+                  <p class="text-sm text-warmGold mt-1">hello@glownlight.com</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4">
+                <div class="w-11 h-11 rounded-xl bg-amberGlow/10 border border-amberGlow/30 flex items-center justify-center text-warmGold shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-serif text-lg text-white">Business Hours</h3>
+                  <p class="text-sm text-slate-400 mt-1">Mon – Fri: 9:30 AM – 7:00 PM<br />Saturday: 10:00 AM – 6:00 PM<br />Sunday: By Appointment</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive Contact Form -->
+          <div class="lg:col-span-7">
+            <div class="rounded-3xl bg-slateCard border border-white/10 p-8 sm:p-10 relative overflow-hidden">
+              <!-- Form -->
+              <form id="contactForm" onsubmit="handleContactSubmit(event)" novalidate class="space-y-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                  <div>
+                    <label for="contactName" class="block text-xs uppercase tracking-wider text-slate-300 font-medium mb-2">Full Name *</label>
+                    <input id="contactName" type="text" required placeholder="Elena Vance" class="w-full px-4 py-3.5 rounded-xl bg-charcoal border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-amberGlow transition-colors" />
+                  </div>
+                  <div>
+                    <label for="contactEmail" class="block text-xs uppercase tracking-wider text-slate-300 font-medium mb-2">Email Address *</label>
+                    <input id="contactEmail" type="email" required placeholder="elena@studio.com" class="w-full px-4 py-3.5 rounded-xl bg-charcoal border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-amberGlow transition-colors" />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="contactInquiry" class="block text-xs uppercase tracking-wider text-slate-300 font-medium mb-2">Inquiry Type *</label>
+                  <select id="contactInquiry" class="w-full px-4 py-3.5 rounded-xl bg-charcoal border border-white/15 text-white focus:outline-none focus:border-amberGlow transition-colors">
+                    <option value="Bulk Orders">Bulk Orders (Architects &amp; Trade)</option>
+                    <option value="Product Support">Product Support &amp; Warranty</option>
+                    <option value="Showroom Visit">Book a Showroom Visit</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="contactMessage" class="block text-xs uppercase tracking-wider text-slate-300 font-medium mb-2">Message *</label>
+                  <textarea id="contactMessage" rows="4" required placeholder="Tell us about your lighting project or bulb requirements..." class="w-full px-4 py-3.5 rounded-xl bg-charcoal border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-amberGlow transition-colors resize-none"></textarea>
+                </div>
+
+                <!-- Validation Error Banner -->
+                <div id="formError" class="hidden px-4 py-3 rounded-xl bg-red-500/10 border border-red-500/30 text-red-300 text-sm"></div>
+
+                <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-amberGlow to-warmGold text-charcoal font-semibold text-base hover:brightness-110 active:scale-[0.99] transition-all shadow-lg shadow-amberGlow/20">
+                  Send Message
+                </button>
+              </form>
+
+              <!-- Warm Glowing Confirmation State -->
+              <div id="formSuccess" class="hidden py-10 text-center space-y-5">
+                <div class="w-16 h-16 mx-auto rounded-full bg-amberGlow/20 border border-amberGlow/50 flex items-center justify-center text-warmGold shadow-[0_0_30px_rgba(245,176,65,0.45)]">
+                  <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7" />
+                  </svg>
+                </div>
+                <h3 class="font-serif text-2xl sm:text-3xl text-white">Message Illuminated!</h3>
+                <p id="successSummary" class="text-slate-300 max-w-md mx-auto text-sm sm:text-base"></p>
+                <button onclick="resetContactForm()" class="px-6 py-2.5 rounded-xl bg-charcoal border border-amberGlow/40 text-warmGold text-sm font-medium hover:bg-amberGlow/10 transition-all">
+                  Send Another Inquiry
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-white/10 bg-[#080a0f]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-lg bg-slateCard border border-amberGlow/30 flex items-center justify-center">
+            <span class="w-2.5 h-2.5 rounded-full bg-warmGold shadow-[0_0_10px_#f5b041]"></span>
+          </div>
+          <span class="font-serif text-lg text-white">Glow <span class="text-amberGlow">n</span> Light</span>
+        </div>
+
+        <div class="flex items-center gap-6 text-sm text-slate-400">
+          <button onclick="navigateTo('home')" class="hover:text-warmGold transition-colors">Home</button>
+          <button onclick="navigateTo('about')" class="hover:text-warmGold transition-colors">About Us</button>
+          <button onclick="navigateTo('contact')" class="hover:text-warmGold transition-colors">Contact Us</button>
+        </div>
+
+        <p class="text-xs text-slate-500">
+          &copy; <span id="currentYear"></span> Glow n Light. All rights reserved.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Subtle Toast Notification (Replaces alert) -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 px-5 py-3.5 rounded-2xl bg-slateCard border border-amberGlow/40 text-white text-sm shadow-2xl flex items-center gap-3">
+    <span class="w-2.5 h-2.5 rounded-full bg-amberGlow shadow-[0_0_8px_#f5b041]"></span>
+    <span id="toastText"></span>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    // ---------- 1. PRODUCT CATALOG DATA ----------
+    const products = [
+      {
+        id: 1,
+        name: 'Vintage Amber Edison Bulb',
+        category: 'bulbs',
+        price: '$24',
+        specs: '6W LED • 2200K Warm Amber • E27',
+        image: 'https://images.unsplash.com/photo-1565814329452-e1efa11c5b89?auto=format&fit=crop&w=800&q=80',
+        fallbackText: 'Vintage+Edison+Bulb',
+        badge: 'Best Seller',
+      },
+      {
+        id: 2,
+        name: 'Nordik Brass Table Lamp',
+        category: 'lamps',
+        price: '$189',
+        specs: '12W Integrated • 2700K • Brushed Brass',
+        image: 'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=800&q=80',
+        fallbackText: 'Nordik+Brass+Lamp',
+        badge: 'Signature',
+      },
+      {
+        id: 3,
+        name: 'Halo Minimalist Pendant',
+        category: 'lamps',
+        price: '$245',
+        specs: '18W Dimmable • 3000K • Matte Charcoal',
+        image: 'https://images.unsplash.com/photo-1540932239986-30128078f3c5?auto=format&fit=crop&w=800&q=80',
+        fallbackText: 'Halo+Pendant+Lamp',
+        badge: 'New Arrival',
+      },
+      {
+        id: 4,
+        name: 'Smart RGBW Filament Bulb',
+        category: 'bulbs',
+        price: '$38',
+        specs: '8W Wi-Fi • 2000K–6500K • App Dimming',
+        image: 'https://images.unsplash.com/photo-1517991104123-1d56a6e81ed9?auto=format&fit=crop&w=800&q=80',
+        fallbackText: 'Smart+Filament+Bulb',
+        badge: 'Smart Home',
+      },
+      {
+        id: 5,
+        name: 'Matte Black Architect Lamp',
+        category: 'lamps',
+        price: '$165',
+        specs: '10W Focused • 2700K • Articulated Arm',
+        image: 'https://images.unsplash.com/photo-1534073828943-f801091bb18c?auto=format&fit=crop&w=800&q=80',
+        fallbackText: 'Architect+Desk+Lamp',
+        badge: 'Studio Pick',
+      },
+      {
+        id: 6,
+        name: 'Warm Glow Globe Bulb',
+        category: 'bulbs',
+        price: '$29',
+        specs: '7W G125 • 2400K Golden Glow • Frosted',
+        image: 'https://images.unsplash.com/photo-1524484485831-a92ffc0de03f?auto=format&fit=crop&w=800&q=80',
+        fallbackText: 'Warm+Globe+Bulb',
+        badge: 'Eco LED',
+      },
+    ];
+
+    // ---------- 2. INTERACTIVE LAMP HERO STATE ----------
+    let isLampOn = false;
+
+    function toggleLamp() {
+      isLampOn = !isLampOn;
+      const heroRoom = document.getElementById('heroRoom');
+      const label = document.getElementById('lampToggleLabel');
+      const statusDot = document.getElementById('lampStatusDot');
+      const statusText = document.getElementById('lampStatusText');
+      const dimmerPanel = document.getElementById('dimmerPanel');
+
+      if (isLampOn) {
+        heroRoom.classList.add('lamp-on');
+        label.textContent = 'Turn Off the Light';
+        statusDot.classList.remove('bg-slate-500');
+        statusDot.classList.add('bg-amberGlow', 'shadow-[0_0_10px_#f5b041]');
+        statusText.textContent = 'Showroom Lamp: Illuminated';
+        dimmerPanel.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-2');
+      } else {
+        heroRoom.classList.remove('lamp-on');
+        label.textContent = 'Turn On the Light';
+        statusDot.classList.add('bg-slate-500');
+        statusDot.classList.remove('bg-amberGlow', 'shadow-[0_0_10px_#f5b041]');
+        statusText.textContent = 'Showroom Lamp: Off';
+        dimmerPanel.classList.add('opacity-0', 'pointer-events-none', 'translate-y-2');
+      }
+    }
+
+    function updateDimmer(val) {
+      const normalized = (Number(val) / 100).toFixed(2);
+      document.documentElement.style.setProperty('--lamp-intensity', normalized);
+      document.getElementById('dimmerValue').textContent = `${val}%`;
+    }
+
+    // Generate subtle floating dust motes inside the hero light cone
+    function initDustMotes() {
+      const container = document.getElementById('dustContainer');
+      const count = 24;
+      for (let i = 0; i < count; i++) {
+        const mote = document.createElement('span');
+        mote.className = 'dust-mote';
+        const size = Math.random() * 4 + 2;
+        mote.style.width = `${size}px`;
+        mote.style.height = `${size}px`;
+        mote.style.left = `${22 + Math.random() * 56}%`;
+        mote.style.top = `${28 + Math.random() * 58}%`;
+        mote.style.setProperty('--dur', `${5 + Math.random() * 6}s`);
+        mote.style.setProperty('--delay', `${Math.random() * 4}s`);
+        container.appendChild(mote);
+      }
+    }
+
+    // ---------- 3. PRODUCT RENDERING & FILTERING ----------
+    function renderProducts(category = 'all') {
+      const grid = document.getElementById('productGrid');
+      const filtered = category === 'all' ? products : products.filter(p => p.category === category);
+
+      grid.innerHTML = filtered
+        .map(
+          (item) => `
+        <article class="product-card relative rounded-2xl bg-slateCard border border-white/10 overflow-hidden flex flex-col">
+          <div class="product-glow-overlay pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 bg-gradient-to-t from-amberGlow/10 via-transparent to-transparent"></div>
+          <div class="relative h-60 overflow-hidden bg-charcoal">
+            <img
+              src="${item.image}"
+              alt="${item.name}"
+              loading="lazy"
+              onerror="this.src='https://placehold.co/600x450/171c28/ffcf70?text=${item.fallbackText}'"
+              class="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+            />
+            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-charcoal/80 backdrop-blur-md border border-amberGlow/30 text-[11px] font-medium text-warmGold">
+              ${item.badge}
+            </span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between relative z-10">
+            <div>
+              <div class="flex items-start justify-between gap-3">
+                <h3 class="font-serif text-xl text-white font-medium leading-snug">${item.name}</h3>
+                <span class="font-semibold text-warmGold text-lg shrink-0">${item.price}</span>
+              </div>
+              <p class="text-xs text-slate-400 mt-2 font-mono">${item.specs}</p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between">
+              <span class="text-xs uppercase tracking-wider text-slate-400">${item.category === 'lamps' ? 'Luminaire' : 'Electric Bulb'}</span>
+              <button onclick="inquireProduct('${item.name}')" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-amberGlow hover:text-charcoal text-xs font-semibold text-warmGold border border-amberGlow/30 transition-all">
+                Inquire Now
+              </button>
+            </div>
+          </div>
+        </article>
+      `
+        )
+        .join('');
+    }
+
+    function filterProducts(category) {
+      renderProducts(category);
+      document.querySelectorAll('.filter-tab').forEach((btn) => {
+        const isActive = btn.dataset.filter === category;
+        btn.className = isActive
+          ? 'filter-tab px-5 py-2 rounded-xl text-sm font-medium transition-all bg-amberGlow text-charcoal shadow'
+          : 'filter-tab px-5 py-2 rounded-xl text-sm font-medium transition-all text-slate-300 hover:text-white';
+      });
+    }
+
+    function inquireProduct(productName) {
+      showToast(`Selected "${productName}" — redirecting to inquiry form.`);
+      navigateTo('contact');
+      const msgField = document.getElementById('contactMessage');
+      if (msgField) {
+        msgField.value = `Hello Glow n Light team, I would like more details about the ${productName}.`;
+      }
+    }
+
+    // ---------- 4. CLIENT-SIDE MULTI-PAGE NAVIGATION ----------
+    let statsAnimated = false;
+
+    function navigateTo(pageId) {
+      document.querySelectorAll('.page-section').forEach((sec) => {
+        sec.classList.remove('active-page');
+      });
+      const target = document.getElementById(`page-${pageId}`);
+      if (target) {
+        target.classList.add('active-page');
+      }
+
+      // Update Desktop Nav Active State
+      document.querySelectorAll('.nav-link').forEach((link) => {
+        const active = link.dataset.nav === pageId;
+        link.className = active
+          ? 'nav-link px-4 py-2 rounded-xl text-sm font-medium transition-all text-warmGold bg-amberGlow/10 border border-amberGlow/30'
+          : 'nav-link px-4 py-2 rounded-xl text-sm font-medium transition-all text-slate-300 hover:text-white hover:bg-white/5 border border-transparent';
+      });
+
+      // Update Mobile Nav Active State
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        const active = link.dataset.navMobile === pageId;
+        link.className = active
+          ? 'mobile-nav-link w-full text-left px-4 py-3 rounded-xl text-sm font-medium bg-amberGlow/15 text-warmGold border border-amberGlow/30'
+          : 'mobile-nav-link w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/5';
+      });
+
+      // Trigger animated counters when entering About Us
+      if (pageId === 'about' && !statsAnimated) {
+        animateCounters();
+        statsAnimated = true;
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu(forceState) {
+      const menu = document.getElementById('mobileMenu');
+      const iconOpen = document.getElementById('menuIconOpen');
+      const iconClose = document.getElementById('menuIconClose');
+      const willOpen = typeof forceState === 'boolean' ? forceState : menu.classList.contains('hidden');
+
+      menu.classList.toggle('hidden', !willOpen);
+      iconOpen.classList.toggle('hidden', willOpen);
+      iconClose.classList.toggle('hidden', !willOpen);
+    }
+
+    // ---------- 5. ABOUT US ANIMATED COUNTERS ----------
+    function animateCounters() {
+      document.querySelectorAll('.stat-counter').forEach((el) => {
+        const target = parseInt(el.dataset.target, 10);
+        const duration = 1400;
+        const startTime = performance.now();
+
+        function step(now) {
+          const progress = Math.min((now - startTime) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = Math.floor(eased * target).toLocaleString();
+          if (progress < 1) {
+            requestAnimationFrame(step);
+          } else {
+            el.textContent = target.toLocaleString();
+          }
+        }
+        requestAnimationFrame(step);
+      });
+    }
+
+    // ---------- 6. CONTACT FORM VALIDATION & CONFIRMATION ----------
+    function handleContactSubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById('contactName').value.trim();
+      const email = document.getElementById('contactEmail').value.trim();
+      const inquiry = document.getElementById('contactInquiry').value;
+      const message = document.getElementById('contactMessage').value.trim();
+      const errorBox = document.getElementById('formError');
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (!name || !email || !message) {
+        errorBox.textContent = 'Please complete all required fields before sending your inquiry.';
+        errorBox.classList.remove('hidden');
+        return;
+      }
+      if (!emailRegex.test(email)) {
+        errorBox.textContent = 'Please enter a valid email address.';
+        errorBox.classList.remove('hidden');
+        return;
+      }
+
+      errorBox.classList.add('hidden');
+      document.getElementById('contactForm').classList.add('hidden');
+      document.getElementById('formSuccess').classList.remove('hidden');
+      document.getElementById('successSummary').textContent =
+        `Thank you, ${name}. Your ${inquiry.toLowerCase()} inquiry has been received by our showroom specialists. We will reply to ${email} within 24 hours.`;
+    }
+
+    function resetContactForm() {
+      document.getElementById('contactForm').reset();
+      document.getElementById('formSuccess').classList.add('hidden');
+      document.getElementById('contactForm').classList.remove('hidden');
+    }
+
+    // ---------- 7. TOAST HELPER ----------
+    let toastTimeout;
+    function showToast(text) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastText').textContent = text;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 3200);
+    }
+
+    // ---------- 8. INITIALIZATION ----------
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('currentYear').textContent = new Date().getFullYear();
+      initDustMotes();
+      renderProducts('all');
+    });
+  </script>
+</body>
+</html>
